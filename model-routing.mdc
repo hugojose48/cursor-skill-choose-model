@@ -1,0 +1,39 @@
+---
+description: Cursor Pro Plus model routing — which model to use for each type of work
+alwaysApply: true
+---
+
+# Model routing (Cursor Pro Plus)
+
+Plan: **Pro Plus**. Two pools: **Cursor Models** (generous) and **Other Models** (metered monthly budget). Spend the Cursor pool first. Never use an Other Models model for routine work.
+
+Use **only models enabled on this account**. If a model is not in the picker, do not invent it and do not fall back to a more expensive one.
+
+## Routing table
+
+| Work | Model | Pool |
+|---|---|---|
+| Everyday implementation, edits, debugging, tests, renames — mechanical | Composer 2.5 Fast | Cursor |
+| Long-running agent, deploy, wiring an integration up, investigation | Grok 4.6 | Cursor |
+| Cheap exploration / "you pick" | Auto Cost | Auto |
+| Planning, review, adjudication | GPT-5.6 Sol | Other |
+| New code against a dense third-party API or SDK | GPT-5.6 Terra | Other |
+| Cheap subagent (explore, grep, short docs) | GPT-5.6 Luna or Composer 2.5 Fast | Other / Cursor |
+| Adversarial review / critical security | Claude Opus 5 | Other |
+
+## Forbidden by default
+
+- **Claude Fable 5**: roughly twice the cost of Opus and it retains data. Only on explicit request.
+- **Opus / Sol / Gemini Pro** for a rename, a lint fix or CSS.
+- Switching models mid-task, unless the user asks or the current one is unavailable.
+- Naming a model that is not in the picker: say it is not enabled and route the work by the table instead.
+
+## Subagents
+
+Default: `inherit` (the parent's). Overrides:
+
+- explore / search → Composer 2.5 Fast or Luna
+- review / adjudication → Sol or Grok 4.6
+- implementation → inherit (Grok 4.6 or Composer)
+
+Full procedure (classify → picker → Task slug): the `choose-model` skill, at `.cursor/skills/choose-model/SKILL.md` once installed.
