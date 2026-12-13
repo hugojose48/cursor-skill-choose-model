@@ -23,3 +23,26 @@ for prompt, tags, expected in cases:
     if actual != expected:
         raise SystemExit(f"{prompt}: expected {expected}, got {actual}")
 print(f"{len(cases)} classified routing cases passed")
+
+# Live state, matching fallback, expected decision
+checks = [
+    ("eligible", "yes", "live"),
+    ("eligible", "no", "live"),
+    ("empty", "yes", "blocked"),
+    ("ineligible", "yes", "blocked"),
+    ("partial", "yes", "pending"),
+    ("partial", "no", "pending"),
+    ("unavailable", "yes", "unverified"),
+    ("unavailable", "no", "tier"),
+    ("empty", "no", "blocked"),
+    ("ineligible", "no", "blocked"),
+]
+policy = (root / "choose-model/references/discovery.md").read_text(encoding="utf-8")
+rows = [tuple(part.strip() for part in line.strip("|").split("|")[:3])
+        for line in policy.splitlines() if line.startswith("| ")][2:]
+for state, fallback, expected in checks:
+    decisions = [result for signal, match, result in rows
+                 if signal == state and match in (fallback, "any")]
+    if decisions != [expected]:
+        raise SystemExit(f"{state}/{fallback}: expected {expected}, got {decisions}")
+print(f"{len(checks)} discovery policy cases passed")
