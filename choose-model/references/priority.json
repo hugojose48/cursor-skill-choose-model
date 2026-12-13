@@ -1,0 +1,38 @@
+{
+  "critical": [
+    "security",
+    "privacy",
+    "destructive",
+    "migration",
+    "financial",
+    "medical",
+    "legal",
+    "production-risk"
+  ],
+  "advanced": [
+    "complex",
+    "architecture",
+    "unfamiliar",
+    "ambiguous"
+  ],
+  "specialized": [
+    "visual",
+    "computer-use"
+  ],
+  "standard": [
+    "planning",
+    "review",
+    "implementation",
+    "deployment",
+    "debug",
+    "integration",
+    "investigation"
+  ],
+  "economy": [
+    "mechanical",
+    "lookup",
+    "format",
+    "test",
+    "summary"
+  ]
+}
