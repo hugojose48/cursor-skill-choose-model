@@ -1,0 +1,17 @@
+[
+  ["Rename a variable",["mechanical"],"economy"],
+  ["Plan a feature",["planning"],"standard"],
+  ["Review authentication for security",["review","security"],"critical"],
+  ["Audit access policies then write a migration",["mechanical","migration","security"],"critical"],
+  ["Deploy a reversible staging change",["deployment"],"standard"],
+  ["Trace a cross-service failure",["debug","complex"],"advanced"],
+  ["Implement an unfamiliar SDK",["implementation","unfamiliar"],"advanced"],
+  ["Read a UI screenshot",["visual"],"specialized"],
+  ["Inspect sensitive screenshots",["visual","privacy"],"critical"],
+  ["Repeat after a reasoning error",["mechanical","reasoning_failure"],"standard"],
+  ["A test timed out",["mechanical","timeout"],"economy"],
+  ["Translate hello",[],"inactive"],
+  ["Unknown routing request",["unknown"],"clarify"],
+  ["Review a destructive migration",["migration","destructive","review"],"critical"],
+  ["Investigate complex UI failure",["visual","complex"],"advanced"]
+]

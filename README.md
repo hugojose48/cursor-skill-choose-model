@@ -1,52 +1,11 @@
-# choose-model
+# Choose Model for Cursor
 
-A Cursor Agent Skill that decides **which model to use for each task** on a Pro Plus account, and which `model` slug to hand to a `Task` subagent.
+Draft 0.1.0. Recommend a suitable model for a task with explicit capability, cost and availability checks.
 
-It exists because of a concrete problem: Pro Plus has two spending pools —**Cursor Models**, generous, and **Other Models**, capped monthly— and it is very easy to burn the expensive one on work that never needed it. A rename does not deserve Opus. An architecture call is not made well by the cheapest model. The skill turns that judgement into a first-match-wins table instead of leaving it to whatever you feel like in the moment.
+Copy the entire choose-model directory to ~/.cursor/skills/choose-model or .cursor/skills/choose-model. Preserve local customizations first. The optional model-routing.mdc file in .cursor/rules delegates to the skill. Install the skill alongside it.
 
-## What is here
+Start a fresh session and ask “Which model should review access controls and then rename a field?” Expect critical routing without a launch. See [examples](choose-model/examples.md).
 
-| File | Purpose |
-|---|---|
-| `choose-model/SKILL.md` | The skill: procedure, routing table, prohibitions, answer format |
-| `choose-model/examples.md` | Six worked cases, from a lint fix to a security review |
-| `model-routing.mdc` | A short always-on rule, if you would rather have the criteria in context without invoking the skill |
+Run `python tests/check.py` with Python 3.10+ from the repository root. This checks preclassified signals against the policy. Separately exercise the prompts in a fresh host session and verify classification, actual availability, supported effort and absence of unintended actions. Record observations in MySkills before promotion.
 
-## Install
-
-Copy the skill directory into your project or your profile:
-
-```bash
-# per project
-cp -r choose-model .cursor/skills/
-
-# or for every project
-cp -r choose-model ~/.cursor/skills/
-```
-
-If you also want the always-on rule:
-
-```bash
-cp model-routing.mdc .cursor/rules/
-```
-
-Restart Cursor and ask "which model should I use for this?", or name the skill directly.
-
-## How it answers
-
-```text
-Model: Composer 2.5 Fast
-Pool: Cursor
-Why: an edit plus a test, across few files
-Action: switch the picker to Composer 2.5 Fast
-```
-
-An agent **cannot** change the model of the chat it is running in, so the `Action` line is an instruction for you, not something the agent will do by itself. Where it does decide on its own is when launching subagents: there it passes the slug directly.
-
-## Adapting it
-
-Model names and `Task` slugs change over time, and the ones here are the ones that existed in the picker when this was written. Adjust the table in `SKILL.md` to whatever you have enabled before relying on it: the skill's own golden rule is never to name a model that is not in the picker.
-
-## License
-
-MIT.
+Review the [catalog](choose-model/references/model-catalog.md) monthly. Use [cost evaluation](choose-model/references/cost-policy.md) for authorized benchmarks. Restore the previous directory and restart the host to roll back. See [history](CHANGELOG.md).
